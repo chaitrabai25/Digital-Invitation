@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Royal Editorial Design Tokens & Switchable Theme Palettes
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-kannada: 'Noto Sans Kannada', 'Playfair Display', serif;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Motion & Layout */
+  --canvas-max-width: 480px;
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gates: cubic-bezier(0.77, 0, 0.175, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-arch: 999px 999px 18px 18px;
+  --radius-pill: 9999px;
+
+  /* Default Theme: Royal Wine & Champagne Gold */
+  --color-primary: #6B1232;
+  --color-primary-dark: #470A20;
+  --color-primary-light: #8A1E45;
+  --color-primary-soft: rgba(107, 18, 50, 0.08);
+
+  --color-accent: #C49A3E;
+  --color-accent-light: #E6CA82;
+  --color-accent-dark: #946F20;
+  --color-accent-soft: rgba(196, 154, 62, 0.14);
+
+  --color-surface: #FDF9F0;
+  --color-surface-alt: #F4EAD3;
+  --color-card: #FFFDF8;
+  --color-ink: #2B211E;
+  --color-ink-muted: #65554E;
+  --color-on-primary: #FDF9F0;
+
+  --color-border: rgba(196, 154, 62, 0.38);
+  --color-border-strong: rgba(196, 154, 62, 0.72);
+  --color-backdrop: #210711;
+  --color-backdrop-glow: rgba(107, 18, 50, 0.45);
+  --color-gate-panel: #590D29;
+  --color-gate-bevel: rgba(230, 202, 130, 0.14);
+
+  --shadow-canvas: 0 24px 70px rgba(10, 2, 5, 0.55), 0 0 0 1px rgba(196, 154, 62, 0.35);
+  --shadow-card: 0 10px 28px rgba(43, 33, 30, 0.06);
+  --shadow-featured: 0 16px 38px rgba(107, 18, 50, 0.14);
+  --shadow-pill: 0 12px 32px rgba(20, 6, 11, 0.28);
+}
+
+/* Preset 1: Royal Wine & Champagne Gold (Explicit) */
+[data-theme='royal-wine'] {
+  --color-primary: #6B1232;
+  --color-primary-dark: #470A20;
+  --color-primary-light: #8A1E45;
+  --color-primary-soft: rgba(107, 18, 50, 0.08);
+  --color-accent: #C49A3E;
+  --color-accent-light: #E6CA82;
+  --color-accent-dark: #946F20;
+  --color-accent-soft: rgba(196, 154, 62, 0.14);
+  --color-surface: #FDF9F0;
+  --color-surface-alt: #F4EAD3;
+  --color-card: #FFFDF8;
+  --color-ink: #2B211E;
+  --color-ink-muted: #65554E;
+  --color-on-primary: #FDF9F0;
+  --color-border: rgba(196, 154, 62, 0.38);
+  --color-border-strong: rgba(196, 154, 62, 0.72);
+  --color-backdrop: #210711;
+  --color-backdrop-glow: rgba(107, 18, 50, 0.45);
+  --color-gate-panel: #590D29;
+  --color-gate-bevel: rgba(230, 202, 130, 0.14);
+  --shadow-featured: 0 16px 38px rgba(107, 18, 50, 0.14);
+}
+
+/* Preset 2: Classic Rani & Ivory */
+[data-theme='classic-rani'] {
+  --color-primary: #94154C;
+  --color-primary-dark: #630A31;
+  --color-primary-light: #B82464;
+  --color-primary-soft: rgba(148, 21, 76, 0.08);
+  --color-accent: #D4A135;
+  --color-accent-light: #F2D384;
+  --color-accent-dark: #9E741A;
+  --color-accent-soft: rgba(212, 161, 53, 0.16);
+  --color-surface: #FFFBF4;
+  --color-surface-alt: #F8E8EE;
+  --color-card: #FFFFFF;
+  --color-ink: #2C1922;
+  --color-ink-muted: #6C4F5C;
+  --color-on-primary: #FFFBF4;
+  --color-border: rgba(212, 161, 53, 0.4);
+  --color-border-strong: rgba(212, 161, 53, 0.78);
+  --color-backdrop: #2A0817;
+  --color-backdrop-glow: rgba(148, 21, 76, 0.42);
+  --color-gate-panel: #7C103E;
+  --color-gate-bevel: rgba(242, 211, 132, 0.16);
+  --shadow-featured: 0 16px 38px rgba(148, 21, 76, 0.14);
+}
+
+/* Preset 3: Emerald & Antique Gold */
+[data-theme='emerald-gold'] {
+  --color-primary: #0F4C3A;
+  --color-primary-dark: #083024;
+  --color-primary-light: #196850;
+  --color-primary-soft: rgba(15, 76, 58, 0.08);
+  --color-accent: #C79E44;
+  --color-accent-light: #EAD08B;
+  --color-accent-dark: #947122;
+  --color-accent-soft: rgba(199, 158, 68, 0.15);
+  --color-surface: #FCF9F2;
+  --color-surface-alt: #EBF0E9;
+  --color-card: #FFFDF8;
+  --color-ink: #1B2822;
+  --color-ink-muted: #4F6359;
+  --color-on-primary: #FCF9F2;
+  --color-border: rgba(199, 158, 68, 0.38);
+  --color-border-strong: rgba(199, 158, 68, 0.75);
+  --color-backdrop: #072019;
+  --color-backdrop-glow: rgba(15, 76, 58, 0.45);
+  --color-gate-panel: #0C3E2F;
+  --color-gate-bevel: rgba(234, 208, 139, 0.15);
+  --shadow-featured: 0 16px 38px rgba(15, 76, 58, 0.14);
+}
