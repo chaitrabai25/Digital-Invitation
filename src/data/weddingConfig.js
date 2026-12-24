@@ -105,6 +105,8 @@ export const defaultWeddingConfig = {
     message:
       'Your love, gracious presence, and heartfelt blessings make our celebration complete as we begin our new life together.',
     signOff: 'With warmth & gratitude, Aarav, Meera & Families',
+    photo:
+      'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=900&q=80',
   },
   music: {
     enabled: true,

@@ -1,160 +1,111 @@
 import React from 'react';
+import ganeshaGoldImg from '../assets/ganesha-gold.jpg';
 
 /**
- * Sacred Lord Ganesha golden motif set over a rotating mandala aura.
- * Used on the Opening Gates and at the auspicious start of the invitation.
+ * Intricate rotating gold lace mandala circle framing the user's gold-foil
+ * Lord Ganesha emblem (inspired by the uploaded reference artwork).
  */
-export default function GaneshaMotif({ size = 112, variant = 'light' }) {
-  const strokeColor =
-    variant === 'gold' ? 'var(--color-accent-light)' : 'var(--color-primary)';
-  const accentFill =
-    variant === 'gold' ? 'var(--color-accent)' : 'var(--color-accent-dark)';
-
-  const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+export default function GaneshaMotif({ size = 180, onDark = false }) {
+  const outerPetals = Array.from({ length: 24 }, (_, i) => i * 15);
+  const innerScallops = Array.from({ length: 16 }, (_, i) => i * 22.5);
 
   return (
     <div
-      className="ganesha-aura"
+      className={`ganesha-aura ${onDark ? 'ganesha-aura--dark' : ''}`}
       style={{ width: `${size}px`, height: `${size}px` }}
       aria-hidden="true"
     >
-      {/* Rotating sacred mandala halo in the background */}
+      {/* Rotating outer lace mandala circle */}
       <svg
         className="ganesha-aura__mandala"
-        viewBox="0 0 160 160"
+        viewBox="0 0 240 240"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
+        <defs>
+          <radialGradient id="mandalaGoldFade" cx="50%" cy="50%" r="50%">
+            <stop offset="52%" stopColor="#FDF9F0" stopOpacity="0" />
+            <stop offset="76%" stopColor="#C49A3E" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#946F20" stopOpacity="0.92" />
+          </radialGradient>
+        </defs>
+
         <circle
-          cx="80"
-          cy="80"
-          r="72"
-          stroke="var(--color-accent)"
-          strokeWidth="1"
-          strokeDasharray="4 4"
-          opacity="0.7"
-        />
-        <circle
-          cx="80"
-          cy="80"
-          r="60"
-          stroke="var(--color-accent-light)"
+          cx="120"
+          cy="120"
+          r="102"
+          stroke="#C49A3E"
           strokeWidth="1.2"
-          opacity="0.85"
+          strokeOpacity="0.65"
         />
-        {petals.map((deg) => (
-          <path
-            key={deg}
-            d="M80 8 C84 18 84 26 80 34 C76 26 76 18 80 8 Z"
-            fill="var(--color-accent)"
-            fillOpacity="0.48"
-            transform={`rotate(${deg} 80 80)`}
-          />
+        <circle
+          cx="120"
+          cy="120"
+          r="84"
+          stroke="#D6B15E"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+          strokeOpacity="0.7"
+        />
+        <circle
+          cx="120"
+          cy="120"
+          r="66"
+          stroke="#C49A3E"
+          strokeWidth="0.9"
+          strokeOpacity="0.5"
+        />
+
+        {/* 24 intricate lotus-lace outer tips */}
+        {outerPetals.map((deg) => (
+          <g key={`o-${deg}`} transform={`rotate(${deg} 120 120)`}>
+            <path
+              d="M120 6 C124 14 128 20 120 26 C112 20 116 14 120 6 Z"
+              fill="none"
+              stroke="#C49A3E"
+              strokeWidth="1.35"
+            />
+            <path
+              d="M113 24 Q120 16 127 24"
+              fill="none"
+              stroke="#D8B362"
+              strokeWidth="1.1"
+            />
+            <circle cx="120" cy="18" r="1.7" fill="#C49A3E" />
+          </g>
+        ))}
+
+        {/* 16 inner filigree loops */}
+        {innerScallops.map((deg) => (
+          <g key={`i-${deg}`} transform={`rotate(${deg} 120 120)`}>
+            <path
+              d="M112 38 Q120 28 128 38"
+              fill="none"
+              stroke="#C49A3E"
+              strokeWidth="1.1"
+              strokeOpacity="0.75"
+            />
+            <circle
+              cx="120"
+              cy="44"
+              r="2"
+              fill="none"
+              stroke="#C49A3E"
+              strokeWidth="1"
+              strokeOpacity="0.7"
+            />
+          </g>
         ))}
       </svg>
 
-      {/* Stylized Royal Lord Ganesha Emblem */}
-      <svg
-        className="ganesha-aura__deity"
-        viewBox="0 0 120 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Mukut (Crown) */}
-        <path
-          d="M46 33 L60 13 L74 33 Z"
-          fill={accentFill}
-          stroke={strokeColor}
-          strokeWidth="1.8"
-          strokeLinejoin="round"
+      {/* Soft ivory halo + gold Ganesha illustration */}
+      <div className="ganesha-aura__medallion">
+        <img
+          src={ganeshaGoldImg}
+          alt="Lord Ganesha"
+          className="ganesha-aura__img"
         />
-        <path
-          d="M52 25 H68"
-          stroke="var(--color-accent-light)"
-          strokeWidth="1.5"
-        />
-        <circle cx="60" cy="11" r="2.8" fill="var(--color-accent-light)" />
-
-        {/* Ears */}
-        <path
-          d="M42 40 C26 36 22 52 28 65 C33 74 42 70 44 62"
-          fill="var(--color-accent-soft)"
-          stroke={strokeColor}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M78 40 C94 36 98 52 92 65 C87 74 78 70 76 62"
-          fill="var(--color-accent-soft)"
-          stroke={strokeColor}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-
-        {/* Forehead & Tilak */}
-        <path
-          d="M42 44 C42 32 78 32 78 44 C78 55 72 64 60 66 C48 64 42 55 42 44 Z"
-          fill="var(--color-accent-soft)"
-          stroke={strokeColor}
-          strokeWidth="2.2"
-        />
-        <path
-          d="M60 36 V44"
-          stroke={strokeColor}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <circle cx="60" cy="47" r="2" fill={accentFill} />
-
-        {/* Eyes */}
-        <path
-          d="M49 50 Q52.5 47.5 56 50"
-          stroke={strokeColor}
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M64 50 Q67.5 47.5 71 50"
-          stroke={strokeColor}
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-
-        {/* Curved Trunk */}
-        <path
-          d="M60 55 C60 67 61 76 53 82 C47 86 40 82 42 75"
-          stroke={strokeColor}
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <path
-          d="M48 64 L44 69"
-          stroke={strokeColor}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M72 64 L76 69"
-          stroke={strokeColor}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-
-        {/* Sacred Lotus Seat */}
-        <path
-          d="M36 92 Q60 104 84 92"
-          stroke={accentFill}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M44 97 Q60 107 76 97"
-          stroke={strokeColor}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      </svg>
+      </div>
     </div>
   );
 }

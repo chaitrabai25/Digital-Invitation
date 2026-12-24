@@ -168,7 +168,10 @@ export default function App() {
           onDateCelebrate={triggerDateCelebration}
         />
         <EventsTimeline events={config.events} />
-        <VenueSection venue={config.venue} />
+        <VenueSection
+          venue={config.venue}
+          onDateCelebrate={triggerDateCelebration}
+        />
         <GallerySection
           gallery={config.gallery}
           isGuestMode={isGuestMode}
@@ -182,6 +185,7 @@ export default function App() {
           thankYou={config.thankYou}
           groomFirstName={config.groomFirstName}
           brideFirstName={config.brideFirstName}
+          heroPhoto={config.heroPhoto}
           onDateCelebrate={triggerDateCelebration}
         />
         <FooterSection config={config} onReplayGates={handleReplayGates} />

@@ -105,7 +105,7 @@ export default function OpeningGates({
 
           <div className="gates-center">
             <div className="gates-ganesha-wrap">
-              <GaneshaMotif size={96} variant="gold" />
+              <GaneshaMotif size={126} onDark />
             </div>
 
             <p className="gates-blessing">{blessing || 'ಶುಭ ವಿವಾಹ'}</p>

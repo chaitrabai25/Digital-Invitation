@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
+import { handleImageError } from '../utils/imageHelpers';
 
 export default function ThankYouSection({
   thankYou,
   groomFirstName,
   brideFirstName,
+  heroPhoto,
   onDateCelebrate,
 }) {
   const [ref, isVisible] = useReveal();
@@ -17,14 +19,12 @@ export default function ThankYouSection({
     }
   };
 
+  const photoUrl = thankYou?.photo || heroPhoto;
+
   return (
     <section className="band band--alt" ref={ref}>
       <div className={`reveal ${isVisible ? 'reveal--visible' : ''}`}>
         <div className="thankyou-card">
-          <div className="thankyou-card__garland" aria-hidden="true">
-            &#10048; &bull; &#10022; &bull; &#10048;
-          </div>
-
           <p className="section-kicker">Heartfelt Gratitude</p>
           <h2 className="thankyou-card__title">
             {thankYou?.title || 'Thank You & Blessings'}
@@ -35,6 +35,20 @@ export default function ThankYouSection({
             <span className="diamond-divider__gem" />
             <span className="diamond-divider__line" />
           </div>
+
+          {photoUrl && (
+            <div className="thankyou-card__photo-frame">
+              <div className="thankyou-card__photo-inner">
+                <img
+                  className="thankyou-card__photo hero__photo--animated"
+                  src={photoUrl}
+                  alt={`${groomFirstName} and ${brideFirstName}`}
+                  loading="lazy"
+                  onError={handleImageError}
+                />
+              </div>
+            </div>
+          )}
 
           <p className="thankyou-card__message">
             {thankYou?.message ||
@@ -48,12 +62,10 @@ export default function ThankYouSection({
 
           <button
             type="button"
-            className={`btn ${blessed ? 'btn--gold' : 'btn--primary'} btn--sm`}
+            className={`btn ${blessed ? 'btn--gold' : 'btn--primary'}`}
             onClick={handleSendBlessings}
           >
-            {blessed
-              ? 'Blessings Received! ❀'
-              : 'Shower Blessings & Flowers ❀'}
+            {blessed ? 'Blessings Received!' : 'Send Blessings & Flowers'}
           </button>
         </div>
       </div>

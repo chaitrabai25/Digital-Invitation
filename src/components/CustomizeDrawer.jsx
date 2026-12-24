@@ -123,6 +123,17 @@ export default function CustomizeDrawer({
     }));
   };
 
+  const handleUploadThankYouPhoto = async (file) => {
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file, 900, 0.8);
+      updateThankYou('photo', dataUrl);
+      showStatus('Thank You photo updated.');
+    } catch {
+      showStatus('Could not process Thank You image.');
+    }
+  };
+
   const handleUploadEventImage = async (file, index) => {
     if (!file) return;
     try {
@@ -649,7 +660,7 @@ export default function CustomizeDrawer({
                         }
                       />
                     </div>
-                    <div className="form-group" style={{ marginBottom: 0 }}>
+                    <div className="form-group">
                       <label className="form-label">Sign-off Line</label>
                       <input
                         type="text"
@@ -660,6 +671,29 @@ export default function CustomizeDrawer({
                         }
                       />
                     </div>
+                    <div className="form-group">
+                      <label className="form-label">Thank You Photo URL</label>
+                      <input
+                        type="url"
+                        className="form-control"
+                        placeholder="https://..."
+                        value={config.thankYou?.photo || ''}
+                        onChange={(e) =>
+                          updateThankYou('photo', e.target.value)
+                        }
+                      />
+                    </div>
+                    <label className="btn btn--outline btn--sm">
+                      Upload Thank You Photo
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        onChange={(e) =>
+                          handleUploadThankYouPhoto(e.target.files?.[0])
+                        }
+                      />
+                    </label>
                   </div>
                 </div>
               )}

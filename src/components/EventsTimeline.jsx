@@ -2,28 +2,6 @@ import React from 'react';
 import { useReveal } from '../hooks/useReveal';
 import { handleImageError } from '../utils/imageHelpers';
 
-function FloralAccent() {
-  return (
-    <svg
-      className="event-card__floral"
-      viewBox="0 0 64 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 12 Q18 2 32 12 Q46 22 60 12"
-        stroke="var(--color-accent)"
-        strokeWidth="1.2"
-        fill="none"
-      />
-      <circle cx="32" cy="12" r="4" fill="var(--color-accent)" />
-      <circle cx="20" cy="10" r="2.5" fill="var(--color-accent-light)" />
-      <circle cx="44" cy="14" r="2.5" fill="var(--color-accent-light)" />
-    </svg>
-  );
-}
-
 export default function EventsTimeline({ events }) {
   const [ref, isVisible] = useReveal();
 
@@ -38,61 +16,54 @@ export default function EventsTimeline({ events }) {
           <span className="diamond-divider__line" />
         </div>
 
-        <div className="timeline">
+        <div className="editorial-events">
           {events.map((ev, index) => (
             <article
               key={ev.id || index}
-              className={`event-card ${
-                ev.featured ? 'event-card--featured' : ''
+              className={`lux-event ${
+                ev.featured ? 'lux-event--featured' : ''
               }`}
-              style={{ transitionDelay: `${index * 0.08}s` }}
             >
               {ev.image && (
-                <div className="event-card__media">
+                <div className="lux-event__media">
                   <img
-                    className="event-card__img"
+                    className="lux-event__img"
                     src={ev.image}
                     alt={ev.title}
                     loading="lazy"
                     onError={handleImageError}
                   />
-                  <div className="event-card__media-scrim" aria-hidden="true" />
-                  <div className="event-card__media-badges">
-                    {ev.featured && (
-                      <span className="event-card__badge">
-                        &#10048; Muhurtham
-                      </span>
-                    )}
-                    {ev.dressCode && (
-                      <span className="event-card__dress">
-                        {ev.dressCode}
-                      </span>
-                    )}
-                  </div>
+                  <div className="lux-event__scrim" aria-hidden="true" />
+                  {ev.featured && (
+                    <span className="lux-event__ribbon">
+                      Muhurtham Highlight
+                    </span>
+                  )}
                 </div>
               )}
 
-              <div className="event-card__body">
-                {!ev.image && (
-                  <div className="event-card__header">
-                    {ev.featured && (
-                      <span className="event-card__badge">Muhurtham</span>
-                    )}
-                    {ev.dressCode && (
-                      <span className="event-card__dress">{ev.dressCode}</span>
-                    )}
-                  </div>
+              <div className="lux-event__body">
+                {ev.dressCode && (
+                  <p className="lux-event__attire">
+                    Attire &middot; {ev.dressCode}
+                  </p>
                 )}
 
-                <div className="event-card__title-row">
-                  <h3 className="event-card__title">{ev.title}</h3>
-                  <FloralAccent />
-                </div>
+                <h3 className="lux-event__title">{ev.title}</h3>
 
-                <div className="event-card__chips">
-                  <span className="event-chip">&#10022; {ev.date}</span>
-                  <span className="event-chip">&#9200; {ev.time}</span>
-                  <span className="event-chip">&#10048; {ev.venue}</span>
+                <div className="lux-event__rule" aria-hidden="true" />
+
+                <div className="lux-event__grid">
+                  <div className="lux-event__cell">
+                    <span className="lux-event__label">Date &amp; Time</span>
+                    <span className="lux-event__value">{ev.date}</span>
+                    <span className="lux-event__sub">{ev.time}</span>
+                  </div>
+
+                  <div className="lux-event__cell">
+                    <span className="lux-event__label">Venue</span>
+                    <span className="lux-event__value">{ev.venue}</span>
+                  </div>
                 </div>
               </div>
             </article>

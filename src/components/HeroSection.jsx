@@ -31,7 +31,7 @@ export default function HeroSection({ config, onDateCelebrate }) {
         {/* Auspicious Lord Ganesha Invocation with rotating mandala backdrop */}
         <div className="hero__ganesha-banner">
           <div className="hero__ganesha-rays" aria-hidden="true" />
-          <GaneshaMotif size={106} variant="light" />
+          <GaneshaMotif size={204} />
           <p className="hero__ganesha-mantra">
             {config.ganeshaMantra || '|| ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ||'}
           </p>
