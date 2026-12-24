@@ -13,35 +13,35 @@ export default function GallerySection({
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const items = Array.isArray(gallery) ? gallery : [];
-  const safeStoryIndex = items.length > 0 ? storyIndex % items.length : 0;
-  const activeStoryPhoto = items[safeStoryIndex] || null;
+  const count = items.length;
+  const activeIdx = count > 0 ? storyIndex % count : 0;
+  const prevIdx = count > 1 ? (activeIdx - 1 + count) % count : null;
+  const nextIdx = count > 1 ? (activeIdx + 1) % count : null;
 
-  // Auto-advance spotlight slides one by one
+  // Calm, gentle auto-advance every 4.5s (no dizzying fast scroll)
   useEffect(() => {
-    if (!autoPlay || items.length <= 1 || lightboxIndex !== null) {
+    if (!autoPlay || count <= 1 || lightboxIndex !== null) {
       return undefined;
     }
     const timer = window.setInterval(() => {
-      setStoryIndex((prev) => (prev + 1) % items.length);
-    }, 3600);
+      setStoryIndex((prev) => (prev + 1) % count);
+    }, 4500);
     return () => window.clearInterval(timer);
-  }, [autoPlay, items.length, lightboxIndex]);
+  }, [autoPlay, count, lightboxIndex]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
   const showPrevLightbox = useCallback(() => {
     setLightboxIndex((prev) =>
-      prev === null || items.length === 0
-        ? null
-        : (prev - 1 + items.length) % items.length
+      prev === null || count === 0 ? null : (prev - 1 + count) % count
     );
-  }, [items.length]);
+  }, [count]);
 
   const showNextLightbox = useCallback(() => {
     setLightboxIndex((prev) =>
-      prev === null || items.length === 0 ? null : (prev + 1) % items.length
+      prev === null || count === 0 ? null : (prev + 1) % count
     );
-  }, [items.length]);
+  }, [count]);
 
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
@@ -59,14 +59,10 @@ export default function GallerySection({
   const currentLightboxPhoto =
     lightboxIndex !== null ? items[lightboxIndex] : null;
 
-  // Duplicate items for seamless continuous left-scrolling marquee
-  const marqueeItems =
-    items.length > 0 ? [...items, ...items] : [];
-
   return (
     <section id="photos" className="band band--alt" ref={ref}>
       <div className={`reveal ${isVisible ? 'reveal--visible' : ''}`}>
-        <p className="section-kicker">Chapter By Chapter</p>
+        <p className="section-kicker">Moments Together</p>
         <h2 className="section-title">Our Story</h2>
         <div className="diamond-divider" aria-hidden="true">
           <span className="diamond-divider__line" />
@@ -74,58 +70,103 @@ export default function GallerySection({
           <span className="diamond-divider__line" />
         </div>
 
-        {/* Animated One-by-One Spotlight Stage */}
-        {activeStoryPhoto && (
-          <div className="story-stage">
-            <div className="story-stage__arch">
+        {/* Layered 3D Royal Arch Card Deck */}
+        {count > 0 && (
+          <div className="story-deck">
+            <div className="story-deck__stage">
+              {/* Left peek card */}
+              {prevIdx !== null && count > 2 && (
+                <button
+                  type="button"
+                  className="story-deck__card story-deck__card--prev"
+                  onClick={() => setStoryIndex(prevIdx)}
+                  aria-label="Show previous story memory"
+                >
+                  <img
+                    src={items[prevIdx].url}
+                    alt={items[prevIdx].caption || 'Previous memory'}
+                    className="story-deck__img"
+                    onError={handleImageError}
+                  />
+                </button>
+              )}
+
+              {/* Right peek card */}
+              {nextIdx !== null && (
+                <button
+                  type="button"
+                  className="story-deck__card story-deck__card--next"
+                  onClick={() => setStoryIndex(nextIdx)}
+                  aria-label="Show next story memory"
+                >
+                  <img
+                    src={items[nextIdx].url}
+                    alt={items[nextIdx].caption || 'Next memory'}
+                    className="story-deck__img"
+                    onError={handleImageError}
+                  />
+                </button>
+              )}
+
+              {/* Active Center Arch Card */}
               <button
                 type="button"
-                className="story-stage__image-btn"
-                onClick={() => setLightboxIndex(safeStoryIndex)}
-                aria-label="Open current story photo full screen"
+                key={items[activeIdx].id || activeIdx}
+                className="story-deck__card story-deck__card--active"
+                onClick={() => setLightboxIndex(activeIdx)}
+                aria-label={`View full screen: ${items[activeIdx].caption || 'Our Story'}`}
               >
-                <img
-                  key={activeStoryPhoto.id || safeStoryIndex}
-                  className="story-stage__img"
-                  src={activeStoryPhoto.url}
-                  alt={activeStoryPhoto.caption || 'Our Story moment'}
-                  onError={handleImageError}
-                />
+                <div className="story-deck__frame">
+                  <img
+                    src={items[activeIdx].url}
+                    alt={items[activeIdx].caption || 'Our Story'}
+                    className="story-deck__img story-deck__img--active"
+                    onError={handleImageError}
+                  />
+                  <div className="story-deck__caption-bar">
+                    <span className="story-deck__counter">
+                      {String(activeIdx + 1).padStart(2, '0')} /{' '}
+                      {String(count).padStart(2, '0')}
+                    </span>
+                    {items[activeIdx].caption && (
+                      <p className="story-deck__caption">
+                        {items[activeIdx].caption}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </button>
-
-              <div className="story-stage__overlay">
-                <span className="story-stage__step">
-                  {String(safeStoryIndex + 1).padStart(2, '0')} /{' '}
-                  {String(items.length).padStart(2, '0')}
-                </span>
-                {activeStoryPhoto.caption && (
-                  <p className="story-stage__caption">
-                    {activeStoryPhoto.caption}
-                  </p>
-                )}
-              </div>
-
-              {autoPlay && items.length > 1 && (
-                <div
-                  key={`bar-${safeStoryIndex}`}
-                  className="story-stage__progress"
-                  aria-hidden="true"
-                />
-              )}
             </div>
 
+            {/* Clean Dots + Controls */}
+            {count > 1 && (
+              <div className="story-deck__dots" role="tablist">
+                {items.map((item, idx) => (
+                  <button
+                    key={item.id || idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeIdx}
+                    className={`story-deck__dot ${
+                      idx === activeIdx ? 'story-deck__dot--active' : ''
+                    }`}
+                    onClick={() => setStoryIndex(idx)}
+                    aria-label={`Go to photo ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            )}
+
             <div className="story-controls">
-              {items.length > 1 && (
+              {count > 1 && (
                 <>
                   <button
                     type="button"
                     className="btn btn--outline btn--sm"
                     onClick={() =>
-                      setStoryIndex(
-                        (prev) => (prev - 1 + items.length) % items.length
-                      )
+                      setStoryIndex((prev) => (prev - 1 + count) % count)
                     }
-                    aria-label="Previous story photo"
+                    aria-label="Previous photo"
                   >
                     &larr; Prev
                   </button>
@@ -135,16 +176,14 @@ export default function GallerySection({
                     className="btn btn--outline btn--sm"
                     onClick={() => setAutoPlay((prev) => !prev)}
                   >
-                    {autoPlay ? 'Pause' : 'Play'}
+                    {autoPlay ? 'Pause' : 'Auto Play'}
                   </button>
 
                   <button
                     type="button"
                     className="btn btn--outline btn--sm"
-                    onClick={() =>
-                      setStoryIndex((prev) => (prev + 1) % items.length)
-                    }
-                    aria-label="Next story photo"
+                    onClick={() => setStoryIndex((prev) => (prev + 1) % count)}
+                    aria-label="Next photo"
                   >
                     Next &rarr;
                   </button>
@@ -160,58 +199,6 @@ export default function GallerySection({
                   + Add Photos
                 </button>
               )}
-            </div>
-          </div>
-        )}
-
-        {/* Automatic Smooth Left-Scrolling Animated Photo Reel */}
-        {marqueeItems.length > 0 && (
-          <div
-            className="story-marquee"
-            aria-label="Animated scrolling photo gallery"
-          >
-            <div
-              className={`story-marquee__track ${
-                autoPlay ? '' : 'story-marquee__track--paused'
-              }`}
-              style={{
-                '--marquee-duration': `${Math.max(items.length * 4.2, 16)}s`,
-              }}
-            >
-              {marqueeItems.map((photo, idx) => {
-                const realIdx = idx % items.length;
-                return (
-                  <button
-                    key={`${photo.id || realIdx}-${idx}`}
-                    type="button"
-                    className={`story-reel-card ${
-                      realIdx === safeStoryIndex
-                        ? 'story-reel-card--active'
-                        : ''
-                    }`}
-                    onClick={() => {
-                      setStoryIndex(realIdx);
-                      setLightboxIndex(realIdx);
-                    }}
-                    aria-label={`View photo: ${photo.caption || 'Our Story'}`}
-                  >
-                    <div className="story-reel-card__frame">
-                      <img
-                        className="story-reel-card__img"
-                        src={photo.url}
-                        alt={photo.caption || 'Story moment'}
-                        loading="lazy"
-                        onError={handleImageError}
-                      />
-                    </div>
-                    {photo.caption && (
-                      <div className="story-reel-card__caption">
-                        {photo.caption}
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
             </div>
           </div>
         )}
@@ -238,7 +225,7 @@ export default function GallerySection({
             className="lightbox__stage"
             onClick={(e) => e.stopPropagation()}
           >
-            {items.length > 1 && (
+            {count > 1 && (
               <button
                 type="button"
                 className="lightbox__nav lightbox__nav--prev"
@@ -256,7 +243,7 @@ export default function GallerySection({
               onError={handleImageError}
             />
 
-            {items.length > 1 && (
+            {count > 1 && (
               <button
                 type="button"
                 className="lightbox__nav lightbox__nav--next"
@@ -272,7 +259,7 @@ export default function GallerySection({
             <p className="lightbox__caption">{currentLightboxPhoto.caption}</p>
           )}
           <p className="lightbox__counter">
-            {lightboxIndex + 1} / {items.length}
+            {lightboxIndex + 1} / {count}
           </p>
         </div>
       )}

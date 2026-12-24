@@ -281,33 +281,30 @@ textarea {
 }
 
 /* ==========================================================================
-   Realistic Floral Torana Garland Border
+   Delicate Miniature Floral Arch & Lotus Base Borders
    ========================================================================== */
 
-.torana-wrap {
+.torana-trim {
   width: calc(100% + 48px);
   margin: 0 -24px;
-  height: 168px;
-  overflow: hidden;
   line-height: 0;
+  overflow: hidden;
   user-select: none;
   pointer-events: none;
 }
 
-.torana-img {
+.torana-svg {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  mix-blend-mode: multiply;
-  filter: saturate(1.08) contrast(1.03);
+  height: auto;
 }
 
-.torana-wrap--bottom {
-  width: 100%;
-  margin: 22px 0 0;
-  height: 152px;
-  transform: rotate(180deg);
+.torana-trim--top {
+  margin-bottom: 6px;
+}
+
+.torana-trim--bottom {
+  margin-top: 22px;
 }
 
 /* ==========================================================================
@@ -1615,65 +1612,111 @@ textarea {
 }
 
 /* ==========================================================================
-   Animated "Our Story" Section & Full-Screen Lightbox
+   Layered 3D "Our Story" Royal Arch Card Deck & Lightbox
    ========================================================================== */
 
-.story-stage {
-  margin-bottom: 22px;
+.story-deck {
+  margin-top: 10px;
 }
 
-.story-stage__arch {
+.story-deck__stage {
   position: relative;
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto 14px;
-  padding: 7px;
-  border-radius: var(--radius-arch);
-  background: linear-gradient(180deg, var(--color-accent-light), var(--color-card));
-  border: 1.5px solid var(--color-accent);
-  box-shadow: var(--shadow-featured);
-  overflow: hidden;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
 }
 
-.story-stage__image-btn {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 3.7;
-  padding: 0;
-  border: none;
+.story-deck__card {
+  position: absolute;
+  width: 244px;
+  height: 326px;
+  padding: 6px;
   border-radius: var(--radius-arch);
+  border: 1.5px solid var(--color-accent);
+  background: linear-gradient(180deg, var(--color-accent-light), var(--color-card));
   overflow: hidden;
   cursor: pointer;
-  background-color: var(--color-surface-alt);
+  transition:
+    transform 0.55s var(--ease-royal),
+    opacity 0.55s ease,
+    box-shadow 0.35s ease;
 }
 
-.story-stage__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: storySlideZoom 3.6s var(--ease-royal) forwards;
+.story-deck__card--prev {
+  z-index: 1;
+  opacity: 0.55;
+  transform: translateX(-68px) scale(0.84) rotate(-5deg);
+  filter: saturate(0.85);
 }
 
-@keyframes storySlideZoom {
-  0% {
-    opacity: 0.35;
-    transform: scale(1.09);
+.story-deck__card--next {
+  z-index: 1;
+  opacity: 0.55;
+  transform: translateX(68px) scale(0.84) rotate(5deg);
+  filter: saturate(0.85);
+}
+
+.story-deck__card--prev:hover {
+  opacity: 0.85;
+  transform: translateX(-74px) scale(0.87) rotate(-4deg);
+}
+
+.story-deck__card--next:hover {
+  opacity: 0.85;
+  transform: translateX(74px) scale(0.87) rotate(4deg);
+}
+
+.story-deck__card--active {
+  z-index: 3;
+  width: 266px;
+  height: 348px;
+  border: 2px solid var(--color-accent);
+  box-shadow:
+    0 20px 44px rgba(43, 12, 22, 0.24),
+    0 0 0 4px var(--color-surface-alt),
+    0 0 0 5px var(--color-border);
+  animation: deckReveal 0.6s var(--ease-royal);
+}
+
+@keyframes deckReveal {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
   }
-  20% {
-    opacity: 1;
-  }
-  100% {
+  to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
-.story-stage__overlay {
+.story-deck__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+}
+
+.story-deck__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-arch);
+}
+
+.story-deck__img--active {
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+.story-deck__caption-bar {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  padding: 12px 14px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: linear-gradient(180deg, rgba(24, 7, 13, 0.52), rgba(24, 7, 13, 0.86));
   backdrop-filter: blur(6px);
@@ -1682,40 +1725,45 @@ textarea {
   pointer-events: none;
 }
 
-.story-stage__step {
-  display: inline-block;
-  margin-bottom: 3px;
+.story-deck__counter {
+  display: block;
+  margin-bottom: 2px;
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--color-accent-light);
 }
 
-.story-stage__caption {
+.story-deck__caption {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.04rem;
+  font-size: 0.98rem;
   font-style: italic;
 }
 
-.story-stage__progress {
-  position: absolute;
-  left: 14px;
-  bottom: 9px;
-  height: 2.5px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
-  animation: storyProgress 3.6s linear forwards;
+.story-deck__dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 14px;
 }
 
-@keyframes storyProgress {
-  from {
-    width: 0%;
-  }
-  to {
-    width: calc(100% - 28px);
-  }
+.story-deck__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-border-strong);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, width 0.2s ease;
+}
+
+.story-deck__dot--active {
+  width: 22px;
+  border-radius: 99px;
+  background-color: var(--color-primary);
 }
 
 .story-controls {
@@ -1725,98 +1773,13 @@ textarea {
   gap: 8px;
 }
 
-/* Seamless Auto-Left-Scrolling Animated Photo Reel */
-.story-marquee {
-  margin-top: 20px;
-  overflow: hidden;
-  padding: 6px 0;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-.story-marquee__track {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  animation: marqueeScrollLeft var(--marquee-duration, 24s) linear infinite;
-}
-
-.story-marquee:hover .story-marquee__track,
-.story-marquee__track--paused {
-  animation-play-state: paused;
-}
-
-@keyframes marqueeScrollLeft {
-  0% {
-    transform: translateX(0);
+@media (max-width: 390px) {
+  .story-deck__card--prev {
+    transform: translateX(-46px) scale(0.82) rotate(-4deg);
   }
-  100% {
-    transform: translateX(-50%);
+  .story-deck__card--next {
+    transform: translateX(46px) scale(0.82) rotate(4deg);
   }
-}
-
-.story-reel-card {
-  width: 242px;
-  flex-shrink: 0;
-  padding: 6px;
-  border-radius: 140px 140px 14px 14px;
-  background-color: var(--color-card);
-  border: 1.5px solid var(--color-border-strong);
-  box-shadow: var(--shadow-card);
-  cursor: pointer;
-  transition: transform 0.3s var(--ease-royal), border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.story-reel-card:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 14px 30px rgba(43, 33, 30, 0.16);
-}
-
-.story-reel-card--active {
-  border: 2px solid var(--color-primary);
-  box-shadow: 0 12px 26px rgba(107, 18, 50, 0.22);
-}
-
-.story-reel-card__frame {
-  width: 100%;
-  aspect-ratio: 3 / 3.8;
-  border-radius: 135px 135px 10px 10px;
-  overflow: hidden;
-}
-
-.story-reel-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.55s var(--ease-royal);
-}
-
-.story-reel-card:hover .story-reel-card__img {
-  transform: scale(1.07);
-}
-
-.story-reel-card__caption {
-  padding: 8px 6px 4px;
-  font-family: var(--font-serif);
-  font-size: 0.96rem;
-  font-style: italic;
-  color: var(--color-primary);
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Lightbox Modal */
@@ -2083,7 +2046,7 @@ textarea {
   overflow: hidden;
 }
 
-.footer .torana-wrap--bottom {
+.footer .torana-trim--bottom {
   width: calc(100% + 48px);
   margin: 18px -24px 0;
 }
