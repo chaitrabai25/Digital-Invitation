@@ -1612,174 +1612,105 @@ textarea {
 }
 
 /* ==========================================================================
-   Layered 3D "Our Story" Royal Arch Card Deck & Lightbox
+   Luxury Editorial "Our Story" Lookbook (All Photos Visible) & Lightbox
    ========================================================================== */
 
-.story-deck {
-  margin-top: 10px;
+.story-lookbook {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
-.story-deck__stage {
+.story-frame {
   position: relative;
-  height: 360px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
-.story-deck__card {
-  position: absolute;
-  width: 244px;
-  height: 326px;
+  flex-direction: column;
+  width: 100%;
   padding: 6px;
-  border-radius: var(--radius-arch);
-  border: 1.5px solid var(--color-accent);
+  border-radius: 150px 150px 14px 14px;
   background: linear-gradient(180deg, var(--color-accent-light), var(--color-card));
-  overflow: hidden;
+  border: 1.5px solid var(--color-border-strong);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
+  text-align: center;
   transition:
-    transform 0.55s var(--ease-royal),
-    opacity 0.55s ease,
-    box-shadow 0.35s ease;
+    transform 0.35s var(--ease-royal),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
 }
 
-.story-deck__card--prev {
-  z-index: 1;
-  opacity: 0.55;
-  transform: translateX(-68px) scale(0.84) rotate(-5deg);
-  filter: saturate(0.85);
+.story-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 32px rgba(43, 12, 22, 0.16);
 }
 
-.story-deck__card--next {
-  z-index: 1;
-  opacity: 0.55;
-  transform: translateX(68px) scale(0.84) rotate(5deg);
-  filter: saturate(0.85);
+.story-frame--feature {
+  grid-column: 1 / -1;
+  border-radius: 210px 210px 16px 16px;
+  padding: 8px;
+  border-width: 2px;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-featured);
 }
 
-.story-deck__card--prev:hover {
-  opacity: 0.85;
-  transform: translateX(-74px) scale(0.87) rotate(-4deg);
-}
-
-.story-deck__card--next:hover {
-  opacity: 0.85;
-  transform: translateX(74px) scale(0.87) rotate(4deg);
-}
-
-.story-deck__card--active {
-  z-index: 3;
-  width: 266px;
-  height: 348px;
-  border: 2px solid var(--color-accent);
-  box-shadow:
-    0 20px 44px rgba(43, 12, 22, 0.24),
-    0 0 0 4px var(--color-surface-alt),
-    0 0 0 5px var(--color-border);
-  animation: deckReveal 0.6s var(--ease-royal);
-}
-
-@keyframes deckReveal {
-  from {
-    opacity: 0.55;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.story-deck__frame {
+.story-frame__bezel {
   position: relative;
   width: 100%;
-  height: 100%;
-  border-radius: var(--radius-arch);
+  aspect-ratio: 3 / 3.7;
+  border-radius: 144px 144px 10px 10px;
   overflow: hidden;
   background-color: var(--color-surface-alt);
 }
 
-.story-deck__img {
+.story-frame--feature .story-frame__bezel {
+  aspect-ratio: 16 / 11;
+  border-radius: 200px 200px 12px 12px;
+}
+
+.story-frame__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-arch);
+  transition: transform 0.65s var(--ease-royal);
 }
 
-.story-deck__img--active {
-  animation: kenBurns 12s ease-in-out infinite alternate;
+.story-frame__img--kenburns {
+  animation: kenBurns 13s ease-in-out infinite alternate;
 }
 
-.story-deck__caption-bar {
+.story-frame:hover .story-frame__img {
+  transform: scale(1.06);
+}
+
+.story-frame__num {
   position: absolute;
-  left: 10px;
+  top: 10px;
   right: 10px;
-  bottom: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(24, 7, 13, 0.52), rgba(24, 7, 13, 0.86));
-  backdrop-filter: blur(6px);
-  color: #fdf9f0;
-  text-align: center;
-  pointer-events: none;
-}
-
-.story-deck__counter {
-  display: block;
-  margin-bottom: 2px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(34, 10, 19, 0.78);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(230, 202, 130, 0.65);
   font-family: var(--font-ui);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   color: var(--color-accent-light);
 }
 
-.story-deck__caption {
+.story-frame__caption {
   margin: 0;
+  padding: 9px 8px 4px;
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-style: italic;
+  color: var(--color-primary);
 }
 
-.story-deck__dots {
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-  margin-bottom: 14px;
-}
-
-.story-deck__dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--color-border-strong);
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, width 0.2s ease;
-}
-
-.story-deck__dot--active {
-  width: 22px;
-  border-radius: 99px;
-  background-color: var(--color-primary);
-}
-
-.story-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-@media (max-width: 390px) {
-  .story-deck__card--prev {
-    transform: translateX(-46px) scale(0.82) rotate(-4deg);
-  }
-  .story-deck__card--next {
-    transform: translateX(46px) scale(0.82) rotate(4deg);
-  }
+.story-add-bar {
+  margin-top: 18px;
+  text-align: center;
 }
 
 /* Lightbox Modal */

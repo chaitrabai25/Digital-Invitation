@@ -8,26 +8,10 @@ export default function GallerySection({
   onOpenAddPhotos,
 }) {
   const [ref, isVisible] = useReveal();
-  const [storyIndex, setStoryIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const items = Array.isArray(gallery) ? gallery : [];
   const count = items.length;
-  const activeIdx = count > 0 ? storyIndex % count : 0;
-  const prevIdx = count > 1 ? (activeIdx - 1 + count) % count : null;
-  const nextIdx = count > 1 ? (activeIdx + 1) % count : null;
-
-  // Calm, gentle auto-advance every 4.5s (no dizzying fast scroll)
-  useEffect(() => {
-    if (!autoPlay || count <= 1 || lightboxIndex !== null) {
-      return undefined;
-    }
-    const timer = window.setInterval(() => {
-      setStoryIndex((prev) => (prev + 1) % count);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [autoPlay, count, lightboxIndex]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -62,7 +46,7 @@ export default function GallerySection({
   return (
     <section id="photos" className="band band--alt" ref={ref}>
       <div className={`reveal ${isVisible ? 'reveal--visible' : ''}`}>
-        <p className="section-kicker">Moments Together</p>
+        <p className="section-kicker">Cherished Chapters</p>
         <h2 className="section-title">Our Story</h2>
         <div className="diamond-divider" aria-hidden="true">
           <span className="diamond-divider__line" />
@@ -70,136 +54,52 @@ export default function GallerySection({
           <span className="diamond-divider__line" />
         </div>
 
-        {/* Layered 3D Royal Arch Card Deck */}
-        {count > 0 && (
-          <div className="story-deck">
-            <div className="story-deck__stage">
-              {/* Left peek card */}
-              {prevIdx !== null && count > 2 && (
-                <button
-                  type="button"
-                  className="story-deck__card story-deck__card--prev"
-                  onClick={() => setStoryIndex(prevIdx)}
-                  aria-label="Show previous story memory"
-                >
-                  <img
-                    src={items[prevIdx].url}
-                    alt={items[prevIdx].caption || 'Previous memory'}
-                    className="story-deck__img"
-                    onError={handleImageError}
-                  />
-                </button>
-              )}
-
-              {/* Right peek card */}
-              {nextIdx !== null && (
-                <button
-                  type="button"
-                  className="story-deck__card story-deck__card--next"
-                  onClick={() => setStoryIndex(nextIdx)}
-                  aria-label="Show next story memory"
-                >
-                  <img
-                    src={items[nextIdx].url}
-                    alt={items[nextIdx].caption || 'Next memory'}
-                    className="story-deck__img"
-                    onError={handleImageError}
-                  />
-                </button>
-              )}
-
-              {/* Active Center Arch Card */}
+        {/* Luxury Magazine Lookbook: All photos visible in alternating feature + 2-column staggered arches */}
+        <div className="story-lookbook">
+          {items.map((photo, idx) => {
+            const isHeroFeature = idx % 3 === 0;
+            return (
               <button
+                key={photo.id || idx}
                 type="button"
-                key={items[activeIdx].id || activeIdx}
-                className="story-deck__card story-deck__card--active"
-                onClick={() => setLightboxIndex(activeIdx)}
-                aria-label={`View full screen: ${items[activeIdx].caption || 'Our Story'}`}
+                className={`story-frame ${
+                  isHeroFeature ? 'story-frame--feature' : ''
+                } reveal ${isVisible ? 'reveal--visible' : ''}`}
+                style={{ transitionDelay: `${Math.min(idx * 0.08, 0.4)}s` }}
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`View photo ${idx + 1}: ${photo.caption || 'Our Story'}`}
               >
-                <div className="story-deck__frame">
+                <div className="story-frame__bezel">
                   <img
-                    src={items[activeIdx].url}
-                    alt={items[activeIdx].caption || 'Our Story'}
-                    className="story-deck__img story-deck__img--active"
+                    src={photo.url}
+                    alt={photo.caption || `Story moment ${idx + 1}`}
+                    className={`story-frame__img ${
+                      isHeroFeature ? 'story-frame__img--kenburns' : ''
+                    }`}
+                    loading="lazy"
                     onError={handleImageError}
                   />
-                  <div className="story-deck__caption-bar">
-                    <span className="story-deck__counter">
-                      {String(activeIdx + 1).padStart(2, '0')} /{' '}
-                      {String(count).padStart(2, '0')}
-                    </span>
-                    {items[activeIdx].caption && (
-                      <p className="story-deck__caption">
-                        {items[activeIdx].caption}
-                      </p>
-                    )}
-                  </div>
+                  <span className="story-frame__num">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
+                {photo.caption && (
+                  <p className="story-frame__caption">{photo.caption}</p>
+                )}
               </button>
-            </div>
+            );
+          })}
+        </div>
 
-            {/* Clean Dots + Controls */}
-            {count > 1 && (
-              <div className="story-deck__dots" role="tablist">
-                {items.map((item, idx) => (
-                  <button
-                    key={item.id || idx}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeIdx}
-                    className={`story-deck__dot ${
-                      idx === activeIdx ? 'story-deck__dot--active' : ''
-                    }`}
-                    onClick={() => setStoryIndex(idx)}
-                    aria-label={`Go to photo ${idx + 1}`}
-                  />
-                ))}
-              </div>
-            )}
-
-            <div className="story-controls">
-              {count > 1 && (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn--outline btn--sm"
-                    onClick={() =>
-                      setStoryIndex((prev) => (prev - 1 + count) % count)
-                    }
-                    aria-label="Previous photo"
-                  >
-                    &larr; Prev
-                  </button>
-
-                  <button
-                    type="button"
-                    className="btn btn--outline btn--sm"
-                    onClick={() => setAutoPlay((prev) => !prev)}
-                  >
-                    {autoPlay ? 'Pause' : 'Auto Play'}
-                  </button>
-
-                  <button
-                    type="button"
-                    className="btn btn--outline btn--sm"
-                    onClick={() => setStoryIndex((prev) => (prev + 1) % count)}
-                    aria-label="Next photo"
-                  >
-                    Next &rarr;
-                  </button>
-                </>
-              )}
-
-              {!isGuestMode && onOpenAddPhotos && (
-                <button
-                  type="button"
-                  className="btn btn--gold btn--sm"
-                  onClick={onOpenAddPhotos}
-                >
-                  + Add Photos
-                </button>
-              )}
-            </div>
+        {!isGuestMode && onOpenAddPhotos && (
+          <div className="story-add-bar">
+            <button
+              type="button"
+              className="btn btn--gold btn--sm"
+              onClick={onOpenAddPhotos}
+            >
+              + Add Multiple Photos to Our Story
+            </button>
           </div>
         )}
       </div>
