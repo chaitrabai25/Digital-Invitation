@@ -725,6 +725,7 @@ textarea {
   height: 86%;
   object-fit: contain;
   mix-blend-mode: multiply;
+  filter: contrast(1.08) brightness(1.05);
 }
 
 @keyframes deityFloat {
@@ -1597,14 +1598,16 @@ textarea {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px 14px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .story-polaroid {
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   width: 100%;
+  height: 100%;
   padding: 8px 8px 12px;
   border-radius: 12px;
   background-color: #fffdf9;
@@ -1854,6 +1857,13 @@ textarea {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  align-items: end;
+}
+
+.form-row-2 .form-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .form-error {
@@ -1969,7 +1979,7 @@ textarea {
 
 .footer .torana-trim--bottom {
   width: calc(100% + 48px);
-  margin: 18px -24px 0;
+  margin: 18px -24px -1px;
 }
 
 .footer__blessings {
@@ -1984,8 +1994,9 @@ textarea {
 
 .footer__couple {
   margin: 0 0 8px;
-  font-family: var(--font-script);
-  font-size: 2.35rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
   color: var(--color-primary);
 }
 

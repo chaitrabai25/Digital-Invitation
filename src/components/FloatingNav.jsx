@@ -15,12 +15,12 @@ export default function FloatingNav({ visible }) {
     if (!visible) return undefined;
 
     const handleScroll = () => {
-      const scrollMarker = window.scrollY + window.innerHeight * 0.35;
+      const triggerY = window.innerHeight * 0.42;
       let current = 'home';
 
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollMarker) {
+        if (el && el.getBoundingClientRect().top <= triggerY) {
           current = item.id;
         }
       }

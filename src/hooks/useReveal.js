@@ -2,14 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 
 /**
  * Lightweight IntersectionObserver hook for scroll-triggered fade-up reveals.
- * Returns [ref, isVisible].
+ * Uses generous rootMargin and 0.01 threshold so tall sections never appear blank on mobile.
  */
 export function useReveal(options = {}) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
-  const threshold = options.threshold ?? 0.14;
-  const rootMargin = options.rootMargin ?? '0px 0px -30px 0px';
+  const threshold = options.threshold ?? 0.01;
+  const rootMargin = options.rootMargin ?? '140px 0px 140px 0px';
 
   useEffect(() => {
     const node = ref.current;

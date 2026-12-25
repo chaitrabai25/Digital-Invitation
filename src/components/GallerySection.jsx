@@ -45,7 +45,7 @@ export default function GallerySection({
 
   return (
     <section id="photos" className="band band--alt" ref={ref}>
-      <div className={`reveal ${isVisible ? 'reveal--visible' : ''}`}>
+      <div>
         <p className="section-kicker">Cherished Memories</p>
         <h2 className="section-title">Our Story</h2>
         <div className="diamond-divider" aria-hidden="true">
