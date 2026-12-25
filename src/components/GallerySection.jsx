@@ -46,7 +46,7 @@ export default function GallerySection({
   return (
     <section id="photos" className="band band--alt" ref={ref}>
       <div className={`reveal ${isVisible ? 'reveal--visible' : ''}`}>
-        <p className="section-kicker">Cherished Chapters</p>
+        <p className="section-kicker">Cherished Memories</p>
         <h2 className="section-title">Our Story</h2>
         <div className="diamond-divider" aria-hidden="true">
           <span className="diamond-divider__line" />
@@ -54,37 +54,40 @@ export default function GallerySection({
           <span className="diamond-divider__line" />
         </div>
 
-        {/* Luxury Magazine Lookbook: All photos visible in alternating feature + 2-column staggered arches */}
-        <div className="story-lookbook">
+        {/* Non-cropping Royal Polaroid / Museum Mat Gallery showing all photos */}
+        <div className="story-polaroid-grid">
           {items.map((photo, idx) => {
-            const isHeroFeature = idx % 3 === 0;
+            const isFullWidth = idx === 0;
+            const tiltClass =
+              idx % 2 === 0
+                ? 'story-polaroid--tilt-left'
+                : 'story-polaroid--tilt-right';
+
             return (
               <button
                 key={photo.id || idx}
                 type="button"
-                className={`story-frame ${
-                  isHeroFeature ? 'story-frame--feature' : ''
+                className={`story-polaroid ${
+                  isFullWidth ? 'story-polaroid--lead' : tiltClass
                 } reveal ${isVisible ? 'reveal--visible' : ''}`}
                 style={{ transitionDelay: `${Math.min(idx * 0.08, 0.4)}s` }}
                 onClick={() => setLightboxIndex(idx)}
                 aria-label={`View photo ${idx + 1}: ${photo.caption || 'Our Story'}`}
               >
-                <div className="story-frame__bezel">
+                <div className="story-polaroid__mat">
                   <img
                     src={photo.url}
                     alt={photo.caption || `Story moment ${idx + 1}`}
-                    className={`story-frame__img ${
-                      isHeroFeature ? 'story-frame__img--kenburns' : ''
-                    }`}
+                    className="story-polaroid__img"
                     loading="lazy"
                     onError={handleImageError}
                   />
-                  <span className="story-frame__num">
-                    {String(idx + 1).padStart(2, '0')}
+                  <span className="story-polaroid__expand" aria-hidden="true">
+                    &#x26F6;
                   </span>
                 </div>
                 {photo.caption && (
-                  <p className="story-frame__caption">{photo.caption}</p>
+                  <p className="story-polaroid__caption">{photo.caption}</p>
                 )}
               </button>
             );

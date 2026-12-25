@@ -2,16 +2,9 @@ import React, { useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
 import { handleImageError } from '../utils/imageHelpers';
 
-const VENUE_AMENITIES = [
-  { label: 'Sacred Mandapa', detail: 'Traditional Kalyana Mantapa hall with floral stage' },
-  { label: 'Valet Parking', detail: 'Complimentary guest parking at main entrance' },
-  { label: 'Festive Dining', detail: 'Authentic South Indian plantain-leaf feast' },
-];
-
 export default function VenueSection({ venue, onDateCelebrate }) {
   const [ref, isVisible] = useReveal();
   const [copied, setCopied] = useState(false);
-  const [activeAmenity, setActiveAmenity] = useState(0);
 
   const queryString = encodeURIComponent(
     `${venue.name ? `${venue.name}, ` : ''}${venue.address || venue.city || ''}`
@@ -70,29 +63,6 @@ export default function VenueSection({ venue, onDateCelebrate }) {
           <div className="venue-details">
             <h3 className="venue-details__name">{venue.name}</h3>
             <p className="venue-details__address">{venue.address}</p>
-          </div>
-
-          {/* Interactive Venue Highlights */}
-          <div className="venue-amenities">
-            <div className="venue-amenities__tabs" role="tablist">
-              {VENUE_AMENITIES.map((item, idx) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeAmenity === idx}
-                  className={`venue-amenity-pill ${
-                    activeAmenity === idx ? 'venue-amenity-pill--active' : ''
-                  }`}
-                  onClick={() => setActiveAmenity(idx)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <p className="venue-amenities__detail">
-              {VENUE_AMENITIES[activeAmenity].detail}
-            </p>
           </div>
 
           <div className="venue-actions">

@@ -116,6 +116,15 @@ export default function App() {
       const nextUrl = URL.createObjectURL(file);
       setUploadedSongUrl(nextUrl);
       setUploadedSongName(file.name);
+      // Update song title automatically if user hasn't customized away from default or keep clean title
+      window.setTimeout(() => {
+        if (audioRef.current) {
+          audioRef.current
+            .play()
+            .then(() => setIsPlaying(true))
+            .catch(() => setIsPlaying(false));
+        }
+      }, 150);
       return true;
     } catch {
       return false;
@@ -206,6 +215,7 @@ export default function App() {
           activeTab={drawerTab}
           setActiveTab={setDrawerTab}
           uploadedSongName={uploadedSongName}
+          effectiveAudioSrc={effectiveAudioSrc}
           onUploadSongFile={handleUploadSongFile}
           onClearUploadedSong={handleClearUploadedSong}
         />

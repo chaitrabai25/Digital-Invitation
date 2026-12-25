@@ -76,6 +76,7 @@ export default function CustomizeDrawer({
   activeTab,
   setActiveTab,
   uploadedSongName,
+  effectiveAudioSrc,
   onUploadSongFile,
   onClearUploadedSong,
 }) {
@@ -1143,32 +1144,6 @@ export default function CustomizeDrawer({
                   </h3>
                   <div className="drawer-card">
                     <div className="form-group">
-                      <div className="form-group">
-                        <label className="form-label">Ceremony Photo URL</label>
-                        <input
-                          type="url"
-                          className="form-control"
-                          placeholder="https://..."
-                          value={ev.image || ''}
-                          onChange={(e) =>
-                            updateEvent(index, 'image', e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="form-group">
-                        <label className="btn btn--outline btn--sm">
-                          Upload Ceremony Photo
-                          <input
-                            type="file"
-                            accept="image/*"
-                            hidden
-                            onChange={(e) =>
-                              handleUploadEventImage(e.target.files?.[0], index)
-                            }
-                          />
-                        </label>
-                      </div>
-
                       <label className="drawer-checkbox">
                         <input
                           type="checkbox"
@@ -1181,32 +1156,6 @@ export default function CustomizeDrawer({
                       </label>
                     </div>
                     <div className="form-group">
-                      <div className="form-group">
-                        <label className="form-label">Ceremony Photo URL</label>
-                        <input
-                          type="url"
-                          className="form-control"
-                          placeholder="https://..."
-                          value={ev.image || ''}
-                          onChange={(e) =>
-                            updateEvent(index, 'image', e.target.value)
-                          }
-                        />
-                      </div>
-                      <div className="form-group">
-                        <label className="btn btn--outline btn--sm">
-                          Upload Ceremony Photo
-                          <input
-                            type="file"
-                            accept="image/*"
-                            hidden
-                            onChange={(e) =>
-                              handleUploadEventImage(e.target.files?.[0], index)
-                            }
-                          />
-                        </label>
-                      </div>
-
                       <label className="drawer-checkbox">
                         <input
                           type="checkbox"
@@ -1219,7 +1168,7 @@ export default function CustomizeDrawer({
                       </label>
                     </div>
 
-                    <div className="form-group">
+                    <div className="form-group" style={{ marginBottom: 0 }}>
                       <label className="form-label">Song Title</label>
                       <input
                         type="text"
@@ -1235,17 +1184,17 @@ export default function CustomizeDrawer({
                   </h3>
                   <div className="drawer-card">
                     <p className="drawer-hint" style={{ marginTop: 0 }}>
-                      Upload your MP3 (for example,{' '}
+                      Upload your MP3/M4A/WAV song (for example,{' '}
                       <strong>Chandada Kampina Arishina Chandada</strong>) from
-                      your computer/phone to preview locally right away.
+                      your device. It saves locally and plays automatically.
                     </p>
 
                     <div className="drawer-actions-row">
                       <label className="btn btn--primary btn--sm">
-                        Choose Audio File (.mp3 / .m4a)
+                        Choose Audio File (.mp3 / .m4a / .wav)
                         <input
                           type="file"
-                          accept="audio/*"
+                          accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac"
                           hidden
                           onChange={handleSongUpload}
                         />
@@ -1257,13 +1206,30 @@ export default function CustomizeDrawer({
                           className="btn btn--outline btn--sm"
                           onClick={() => {
                             onClearUploadedSong();
-                            showStatus('Removed local uploaded audio file.');
+                            showStatus('Removed uploaded audio file.');
                           }}
                         >
                           Remove ({uploadedSongName})
                         </button>
                       )}
                     </div>
+
+                    {effectiveAudioSrc && (
+                      <div style={{ marginTop: '12px' }}>
+                        <p
+                          className="drawer-hint"
+                          style={{ margin: '0 0 6px', fontWeight: 600 }}
+                        >
+                          Active Track:{' '}
+                          {uploadedSongName || config.music?.audioUrl}
+                        </p>
+                        <audio
+                          controls
+                          src={effectiveAudioSrc}
+                          style={{ width: '100%' }}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <h3 className="drawer-section-title">
