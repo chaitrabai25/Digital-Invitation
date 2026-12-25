@@ -65,8 +65,9 @@ function triggerDownload(filename, content, mimeType) {
  * Hook that manages wedding configuration synced to IndexedDB + localStorage,
  * with helpers for updating, force-saving, resetting, exporting JS/JSON, and importing JSON.
  */
-export function useWeddingConfig() {
+export function useWeddingConfig(isGuestMode = false) {
   const [config, setConfig] = useState(() => {
+    if (isGuestMode) return defaultWeddingConfig;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (!saved) return defaultWeddingConfig;
@@ -78,8 +79,9 @@ export function useWeddingConfig() {
 
   const hydratedRef = useRef(false);
 
-  // Hydrate from IndexedDB on mount (supports large photo collections beyond 5MB)
+  // Hydrate from IndexedDB on mount only in editor mode (guests always see live published config)
   useEffect(() => {
+    if (isGuestMode) return undefined;
     let cancelled = false;
     loadConfigFromIDB().then((idbConfig) => {
       hydratedRef.current = true;
@@ -90,25 +92,29 @@ export function useWeddingConfig() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isGuestMode]);
 
-  const persistNow = useCallback(async (nextConfig) => {
-    try {
-      await saveConfigToIDB(nextConfig);
-    } catch (err) {
-      console.warn('IndexedDB save failed:', err);
-    }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextConfig));
-    } catch {
-      // Large photo batches may exceed localStorage 5MB quota; IndexedDB handles them.
-    }
-  }, []);
+  const persistNow = useCallback(
+    async (nextConfig) => {
+      if (isGuestMode) return;
+      try {
+        await saveConfigToIDB(nextConfig);
+      } catch (err) {
+        console.warn('IndexedDB save failed:', err);
+      }
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextConfig));
+      } catch {
+        // Large photo batches may exceed localStorage 5MB quota; IndexedDB handles them.
+      }
+    },
+    [isGuestMode]
+  );
 
   useEffect(() => {
-    if (!hydratedRef.current) return;
+    if (isGuestMode || !hydratedRef.current) return;
     persistNow(config);
-  }, [config, persistNow]);
+  }, [config, isGuestMode, persistNow]);
 
   const updateConfig = useCallback((updater) => {
     setConfig((prev) => {

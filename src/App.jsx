@@ -21,27 +21,6 @@ import FloatingNav from './components/FloatingNav';
 import CustomizeDrawer from './components/CustomizeDrawer';
 
 export default function App() {
-  const {
-    config,
-    updateConfig,
-    saveNow,
-    resetConfig,
-    exportConfigFile,
-    exportConfigJSON,
-    importConfigJSON,
-  } = useWeddingConfig();
-
-  const [gatesOpened, setGatesOpened] = useState(false);
-  const [burstTrigger, setBurstTrigger] = useState(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerTab, setDrawerTab] = useState('details');
-
-  // Background audio state
-  const audioRef = useRef(null);
-  const [uploadedSongUrl, setUploadedSongUrl] = useState('');
-  const [uploadedSongName, setUploadedSongName] = useState('');
-  const [isPlaying, setIsPlaying] = useState(false);
-
   // Default to clean read-only Guest Mode on live deployed URLs so guests
   // never see Customize/Edit controls. Editing is enabled on localhost or with ?mode=edit.
   const isGuestMode = (() => {
@@ -56,6 +35,27 @@ export default function App() {
       return true;
     }
   })();
+
+  const {
+    config,
+    updateConfig,
+    saveNow,
+    resetConfig,
+    exportConfigFile,
+    exportConfigJSON,
+    importConfigJSON,
+  } = useWeddingConfig(isGuestMode);
+
+  const [gatesOpened, setGatesOpened] = useState(false);
+  const [burstTrigger, setBurstTrigger] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState('details');
+
+  // Background audio state
+  const audioRef = useRef(null);
+  const [uploadedSongUrl, setUploadedSongUrl] = useState('');
+  const [uploadedSongName, setUploadedSongName] = useState('');
+  const [isPlaying, setIsPlaying] = useState(false);
 
   // Restore user-uploaded audio blob from IndexedDB on mount
   useEffect(() => {
