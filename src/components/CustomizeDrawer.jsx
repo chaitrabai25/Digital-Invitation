@@ -67,6 +67,7 @@ function localInputToISO(localVal) {
 export default function CustomizeDrawer({
   config,
   updateConfig,
+  saveNow,
   resetConfig,
   exportConfigFile,
   exportConfigJSON,
@@ -1344,6 +1345,29 @@ export default function CustomizeDrawer({
                 </div>
               )}
             </div>
+
+            <footer className="drawer-footer">
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={async () => {
+                  if (saveNow) await saveNow();
+                  showStatus('Saved locally in this browser!');
+                }}
+              >
+                Save Changes
+              </button>
+              <button
+                type="button"
+                className="btn btn--gold btn--sm"
+                onClick={() => {
+                  exportConfigFile();
+                  showStatus('Downloaded weddingConfig.js for GitHub!');
+                }}
+              >
+                Download Config (For Live Link)
+              </button>
+            </footer>
           </aside>
         </div>
       )}

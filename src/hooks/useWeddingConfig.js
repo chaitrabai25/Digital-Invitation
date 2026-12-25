@@ -1,5 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { defaultWeddingConfig } from '../data/weddingConfig';
+import {
+  saveConfigToIDB,
+  loadConfigFromIDB,
+  clearConfigFromIDB,
+} from '../utils/configStorage';
 
 const STORAGE_KEY = 'royal_south_indian_wedding_config_v1';
 
@@ -57,8 +62,8 @@ function triggerDownload(filename, content, mimeType) {
 }
 
 /**
- * Hook that manages wedding configuration synced to localStorage,
- * with helpers for updating, resetting, exporting JS/JSON, and importing JSON.
+ * Hook that manages wedding configuration synced to IndexedDB + localStorage,
+ * with helpers for updating, force-saving, resetting, exporting JS/JSON, and importing JSON.
  */
 export function useWeddingConfig() {
   const [config, setConfig] = useState(() => {
@@ -71,13 +76,39 @@ export function useWeddingConfig() {
     }
   });
 
+  const hydratedRef = useRef(false);
+
+  // Hydrate from IndexedDB on mount (supports large photo collections beyond 5MB)
   useEffect(() => {
+    let cancelled = false;
+    loadConfigFromIDB().then((idbConfig) => {
+      hydratedRef.current = true;
+      if (!cancelled && idbConfig) {
+        setConfig(mergeWithDefaults(idbConfig));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const persistNow = useCallback(async (nextConfig) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      await saveConfigToIDB(nextConfig);
     } catch (err) {
-      console.warn('Could not persist wedding config to localStorage:', err);
+      console.warn('IndexedDB save failed:', err);
     }
-  }, [config]);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextConfig));
+    } catch {
+      // Large photo batches may exceed localStorage 5MB quota; IndexedDB handles them.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    persistNow(config);
+  }, [config, persistNow]);
 
   const updateConfig = useCallback((updater) => {
     setConfig((prev) => {
@@ -87,12 +118,18 @@ export function useWeddingConfig() {
     });
   }, []);
 
-  const resetConfig = useCallback(() => {
+  const saveNow = useCallback(async () => {
+    await persistNow(config);
+    return true;
+  }, [config, persistNow]);
+
+  const resetConfig = useCallback(async () => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Ignore storage errors
     }
+    await clearConfigFromIDB();
     setConfig(defaultWeddingConfig);
   }, []);
 
@@ -118,16 +155,21 @@ export function useWeddingConfig() {
     );
   }, [config]);
 
-  const importConfigJSON = useCallback((jsonText) => {
-    const parsed = JSON.parse(jsonText);
-    const merged = mergeWithDefaults(parsed);
-    setConfig(merged);
-    return merged;
-  }, []);
+  const importConfigJSON = useCallback(
+    (jsonText) => {
+      const parsed = JSON.parse(jsonText);
+      const merged = mergeWithDefaults(parsed);
+      setConfig(merged);
+      persistNow(merged);
+      return merged;
+    },
+    [persistNow]
+  );
 
   return {
     config,
     updateConfig,
+    saveNow,
     resetConfig,
     exportConfigFile,
     exportConfigJSON,

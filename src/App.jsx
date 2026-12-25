@@ -24,6 +24,7 @@ export default function App() {
   const {
     config,
     updateConfig,
+    saveNow,
     resetConfig,
     exportConfigFile,
     exportConfigJSON,
@@ -212,6 +213,7 @@ export default function App() {
         <CustomizeDrawer
           config={config}
           updateConfig={updateConfig}
+          saveNow={saveNow}
           resetConfig={resetConfig}
           exportConfigFile={exportConfigFile}
           exportConfigJSON={exportConfigJSON}

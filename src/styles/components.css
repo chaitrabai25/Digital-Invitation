@@ -2187,6 +2187,17 @@ textarea {
   padding: 18px;
 }
 
+.drawer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: #f4ead3;
+  border-top: 1px solid rgba(196, 154, 62, 0.45);
+}
+
 .drawer-section-title {
   margin: 18px 0 10px;
   padding-bottom: 5px;
