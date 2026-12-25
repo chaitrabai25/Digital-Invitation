@@ -41,12 +41,18 @@ export default function App() {
   const [uploadedSongName, setUploadedSongName] = useState('');
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // Default to clean read-only Guest Mode on live deployed URLs so guests
+  // never see Customize/Edit controls. Editing is enabled on localhost or with ?mode=edit.
   const isGuestMode = (() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      return params.get('mode') === 'guest';
+      if (params.get('mode') === 'guest') return true;
+      if (params.get('mode') === 'edit') return false;
+      const host = window.location.hostname;
+      const isLocal = host === 'localhost' || host === '127.0.0.1';
+      return !isLocal;
     } catch {
-      return false;
+      return true;
     }
   })();
 

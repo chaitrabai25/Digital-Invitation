@@ -300,11 +300,11 @@ export default function CustomizeDrawer({
 
   const handleCopyGuestLink = async () => {
     const url = new URL(window.location.href);
-    url.searchParams.set('mode', 'guest');
+    url.searchParams.delete('mode');
     const guestUrl = url.toString();
     try {
       await navigator.clipboard.writeText(guestUrl);
-      showStatus('Guest share link (?mode=guest) copied!');
+      showStatus('Clean guest share link copied!');
     } catch {
       window.prompt('Copy this guest link:', guestUrl);
     }
@@ -1311,7 +1311,7 @@ export default function CustomizeDrawer({
                         className="btn btn--gold btn--full"
                         onClick={handleCopyGuestLink}
                       >
-                        Copy Guest Share Link (?mode=guest)
+                        Copy Clean Guest Share Link
                       </button>
 
                       <button
