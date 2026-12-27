@@ -27,7 +27,7 @@ export const defaultWeddingConfig = {
       "time": "10:30 AM",
       "venue": "Groom Home",
       "dressCode": "Sunshine Yellow",
-      "image": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=800&q=80",
+      "image": "./photos/event-1.jpg",
       "featured": false
     },
     {
@@ -85,24 +85,24 @@ export const defaultWeddingConfig = {
       "caption": "Smiles & laughter"
     },
     {
-      "id": "g-1798198287075-0",
-      "url": "./photos/story-6.jpg",
-      "caption": "Golden hour promise"
-    },
-    {
       "id": "g-1798197466168-0",
-      "url": "./photos/story-7.jpg",
+      "url": "./photos/story-6.jpg",
       "caption": "Two Souls Together"
     },
     {
-      "id": "g-1798198215142-0",
-      "url": "./photos/story-8.jpg",
+      "id": "g-1798371533098-0",
+      "url": "./photos/story-7.jpg",
       "caption": "A Beautiful Beginning"
     },
     {
       "id": "g-1798198758561-2",
-      "url": "./photos/story-9.jpg",
+      "url": "./photos/story-8.jpg",
       "caption": "Captured with Love"
+    },
+    {
+      "id": "g-1798372491566-0",
+      "url": "./photos/story-9.jpg",
+      "caption": "Dreamy Wedding Moments"
     }
   ],
   "rsvp": {
