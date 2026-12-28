@@ -57,8 +57,9 @@ export default function App() {
   const [uploadedSongName, setUploadedSongName] = useState('');
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Restore user-uploaded audio blob from IndexedDB on mount
+  // Restore user-uploaded audio blob from IndexedDB on mount (editor mode only)
   useEffect(() => {
+    if (isGuestMode) return undefined;
     let activeUrl = '';
     loadUploadedSong().then((record) => {
       if (record && record.blob) {
@@ -70,7 +71,7 @@ export default function App() {
     return () => {
       if (activeUrl) URL.revokeObjectURL(activeUrl);
     };
-  }, []);
+  }, [isGuestMode]);
 
   // Keep root data-theme synchronized for outer backdrop and overlays
   useEffect(() => {

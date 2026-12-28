@@ -119,7 +119,7 @@ export const defaultWeddingConfig = {
     "enabled": true,
     "title": "Chandada Kampina Arishina Chandada",
     "subtitle": "Kannada Wedding Melody",
-    "audioUrl": "",
+    "audioUrl": "./audio/song.mp3",
     "autoplayOnOpen": true
   }
 };

@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 
 /**
  * Floating glass background music pill supporting user-uploaded MP3s
- * or external audio URLs (defaulting to "Chandada Kampina Arishina Chandada").
+ * or deployed audio URLs (defaulting to "Chandada Kampina Arishina Chandada").
+ * Keeps the <audio> element mounted before gates open so clicking
+ * "Open Invitation" starts playback synchronously inside the user gesture.
  */
 export default function MusicPlayer({
   musicConfig,
@@ -20,12 +22,9 @@ export default function MusicPlayer({
     setAudioError(false);
   }, [audioSrc]);
 
-  if (!visible || !musicConfig?.enabled) return null;
+  if (!musicConfig?.enabled) return null;
 
   const hasSource = Boolean(audioSrc) && !audioError;
-
-  // In guest mode, hide the player if no audio file/URL is configured yet
-  if (isGuestMode && !hasSource) return null;
 
   const togglePlayback = async () => {
     if (!hasSource) {
@@ -49,14 +48,17 @@ export default function MusicPlayer({
     }
   };
 
+  const showPill = visible && !(isGuestMode && !hasSource);
+
   return (
-    <div className="music-pill-wrap">
+    <>
       {hasSource && (
         <audio
           ref={audioRef}
           src={audioSrc}
           loop
           preload="auto"
+          playsInline
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           onError={() => {
@@ -66,34 +68,38 @@ export default function MusicPlayer({
         />
       )}
 
-      <button
-        type="button"
-        className={`music-pill ${isPlaying ? 'music-pill--playing' : ''}`}
-        onClick={togglePlayback}
-        title={
-          hasSource
-            ? isPlaying
-              ? 'Pause background song'
-              : 'Play background song'
-            : 'Add background song MP3'
-        }
-      >
-        <span className="music-pill__disc" aria-hidden="true">
-          &#9835;
-        </span>
-        <span className="music-pill__meta">
-          <span className="music-pill__title">
-            {musicConfig.title || 'Chandada Kampina Arishina Chandada'}
-          </span>
-          <span className="music-pill__state">
-            {hasSource
-              ? isPlaying
-                ? 'Playing'
-                : 'Tap to Play'
-              : 'Add Song MP3'}
-          </span>
-        </span>
-      </button>
-    </div>
+      {showPill && (
+        <div className="music-pill-wrap">
+          <button
+            type="button"
+            className={`music-pill ${isPlaying ? 'music-pill--playing' : ''}`}
+            onClick={togglePlayback}
+            title={
+              hasSource
+                ? isPlaying
+                  ? 'Pause background song'
+                  : 'Play background song'
+                : 'Add background song MP3'
+            }
+          >
+            <span className="music-pill__disc" aria-hidden="true">
+              &#9835;
+            </span>
+            <span className="music-pill__meta">
+              <span className="music-pill__title">
+                {musicConfig.title || 'Chandada Kampina Arishina Chandada'}
+              </span>
+              <span className="music-pill__state">
+                {hasSource
+                  ? isPlaying
+                    ? 'Playing'
+                    : 'Tap to Play'
+                  : 'Add Song MP3'}
+              </span>
+            </span>
+          </button>
+        </div>
+      )}
+    </>
   );
 }
